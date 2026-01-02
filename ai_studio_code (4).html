@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitLab Coaching | Chris Wright</title>
+    <style>
+        /* CSS RESET & BASE STYLES */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-dark: #0f051a;
+            --bg-gradient: linear-gradient(135deg, #0f051a 0%, #1a0b2e 50%, #2d114d 100%);
+            --accent-purple: #8a4fff;
+            --text-main: #ffffff;
+            --text-dim: #b3b3b3;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --border-color: rgba(255, 255, 255, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: var(--bg-dark);
+            background-attachment: fixed;
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 800;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* NAVIGATION */
+        nav {
+            padding: 20px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: absolute;
+            width: 100%;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+        }
+
+        .nav-cta {
+            background: #fff;
+            color: #000;
+            padding: 10px 20px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            border-radius: 4px;
+            transition: var(--transition);
+        }
+
+        .nav-cta:hover {
+            background: var(--accent-purple);
+            color: #fff;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            min-height: 100vh;
+            background: var(--bg-gradient);
+            display: flex;
+            align-items: center;
+            padding-top: 100px;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-dim);
+            margin-bottom: 40px;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background: var(--accent-purple);
+            color: white;
+            padding: 20px 45px;
+            font-weight: 800;
+            font-size: 1.1rem;
+            border-radius: 4px;
+            transition: var(--transition);
+            text-transform: uppercase;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(138, 79, 255, 0.3);
+        }
+
+        /* STATS SECTION */
+        .stats {
+            padding: 80px 0;
+            background: #000;
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            text-align: center;
+        }
+
+        .stat-item h2 {
+            font-size: 3rem;
+            margin-bottom: 5px;
+            color: var(--accent-purple);
+        }
+
+        .stat-item p {
+            color: var(--text-dim);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        /* PROGRAM SECTION */
+        .program {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            font-size: 2.2rem;
+        }
+
+        .program-card {
+            background: var(--card-bg);
+            padding: 50px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        .program-list li {
+            padding: 20px 0;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            font-size: 1.1rem;
+        }
+
+        .program-list li:last-child {
+            border-bottom: none;
+        }
+
+        .program-list li::before {
+            content: "→";
+            margin-right: 20px;
+            color: var(--accent-purple);
+            font-weight: bold;
+        }
+
+        /* ABOUT SECTION */
+        .about {
+            padding: 100px 0;
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .image-placeholder {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            width: 100%;
+            aspect-ratio: 4/5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            color: var(--text-dim);
+            border-radius: 4px;
+        }
+
+        .about-content h2 {
+            margin-bottom: 30px;
+            font-size: 2rem;
+        }
+
+        .about-content p {
+            margin-bottom: 20px;
+            color: var(--text-dim);
+        }
+
+        /* FORMULA SECTION */
+        .formula {
+            padding: 100px 0;
+        }
+
+        .formula-intro {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 60px;
+        }
+
+        .formula-intro p {
+            margin-top: 20px;
+            color: var(--text-dim);
+        }
+
+        /* TESTIMONIALS */
+        .testimonials {
+            padding: 100px 0;
+            background: #000;
+        }
+
+        .trustpilot-bar {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #4dbb5f; /* Trustpilot green */
+            font-weight: bold;
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .test-card {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 4px;
+            border: 1px solid var(--border-color);
+        }
+
+        .test-stars {
+            color: #ffb400;
+            margin-bottom: 15px;
+        }
+
+        /* GUARANTEE */
+        .guarantee {
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .guarantee-box {
+            border: 2px solid var(--accent-purple);
+            padding: 60px 40px;
+            max-width: 800px;
+            margin: 0 auto;
+            border-radius: 8px;
+        }
+
+        .guarantee-box h2 {
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        /* FAQ */
+        .faq {
+            padding: 100px 0;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        details {
+            background: var(--card-bg);
+            margin-bottom: 10px;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        summary {
+            padding: 20px;
+            cursor: pointer;
+            font-weight: 700;
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        summary::after {
+            content: "+";
+            font-size: 1.2rem;
+        }
+
+        details[open] summary::after {
+            content: "-";
+        }
+
+        .faq-content {
+            padding: 0 20px 20px;
+            color: var(--text-dim);
+        }
+
+        /* FOOTER */
+        footer {
+            padding: 80px 0 40px;
+            background: #000;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .footer-logo {
+            font-weight: 900;
+            margin-bottom: 20px;
+        }
+
+        .footer-links h4 {
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+            color: var(--accent-purple);
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+            color: var(--text-dim);
+            font-size: 0.9rem;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-dim);
+            font-size: 0.8rem;
+        }
+
+        .sticky-cta {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .about-grid, .stats-grid, .testimonial-grid, .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="container" style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+            <div class="logo">FITLAB</div>
+            <a href="#apply" class="nav-cta">APPLY NOW</a>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>WANT TO LOSE 20LBS AND BUILD A COVER MODEL PHYSIQUE?</h1>
+                <p>Work with us 1-2-1 and we'll show you how in just 90 days</p>
+                <a href="#apply" class="btn-primary">Find out more</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS SECTION -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h2>0</h2>
+                    <p>World Class Coaches</p>
+                </div>
+                <div class="stat-item">
+                    <h2>0</h2>
+                    <p>Transformations</p>
+                </div>
+                <div class="stat-item">
+                    <h2>0+</h2>
+                    <p>Years Experience Coaching</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROGRAM SECTION -->
+    <section class="program">
+        <div class="container">
+            <h2 class="section-title">Our Lean 365 Programme is for you if:</h2>
+            <div class="program-card">
+                <ul class="program-list">
+                    <li>You don’t look, feel, or perform at your best anymore</li>
+                    <li>You’re either on it or off it and struggle to stay consistent</li>
+                    <li>You’ve tried everything and know you need to make a drastic change</li>
+                </ul>
+                <div style="text-align: center; margin-top: 40px;">
+                    <a href="#apply" class="btn-primary">APPLY NOW</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="image-placeholder">
+                    [Image: Chris Wright Coach]
+                </div>
+                <div class="about-content">
+                    <h2>About your coach</h2>
+                    <p>I know what you might be thinking. It must be easy for you; you’ve always been ripped. Now for most of my life, I have been fortunate to keep the weight off. But towards the end of 2019, this wasn’t the case and I managed to let myself get into a bad way.</p>
+                    <p>After four months of hard dieting for my first show, I got myself into the shape of my life.</p>
+                    <p>I felt more confident than ever and was on top of the world. Sadly, this only lasted for a few days before things turned nasty.</p>
+                    <p>The dreaded rebound. I quickly lost my way. After months of restriction and running my body into the ground, I finally gave in and let the floodgates open.</p>
+                    <p>I gained just over 8kg in 2 weeks. I was in the worst shape of my life. All the short term benefits I’d experienced had quickly gone. I had no idea what to do, how to cope or how to react. I was lost.</p>
+                    <p>After a good few months of yo-yoing, I managed to get myself back on track and began to understand the difference between those who get in shape and those who stay in shape.</p>
+                    <p>It’s not the diet plan, training programme or supplement protocol that gets you long lasting results. It’s becoming a whole new person who thinks and acts differently.</p>
+                    <p>It’s from this that I came up with FitLab’s 4 step formula, which doesn’t just teach you how to get in shape, but how to stay in shape for life.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FORMULA SECTION -->
+    <section class="formula">
+        <div class="container">
+            <div class="formula-intro">
+                <h2 class="section-title">The 4-Step Formula</h2>
+                <p>Our unique 4 P’s methodology provides simplicity, structure, and support throughout your journey. It gives you your own unique blueprint to get you from A to B, and importantly staying at B.</p>
+                <p>You won’t have to follow another plan or diet ever again.</p>
+                <p>Throughout your journey we will work on rewiring your behaviour, mindset and identity to make this a way of living, without ever having to worry about dieting again.</p>
+            </div>
+            <div style="text-align: center;">
+                <a href="#apply" class="btn-primary">APPLY NOW</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS SECTION -->
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="section-title">Here’s what our members have to say</h2>
+            <div class="trustpilot-bar">
+                We’re proud to be rated 4.5 on Trustpilot with exclusively 5 star reviews
+            </div>
+            <div class="testimonial-grid">
+                <div class="test-card">
+                    <div class="test-stars">★★★★★</div>
+                    <p style="color: var(--text-dim); font-style: italic;">[Testimonial content placeholder]</p>
+                </div>
+                <div class="test-card">
+                    <div class="test-stars">★★★★★</div>
+                    <p style="color: var(--text-dim); font-style: italic;">[Testimonial content placeholder]</p>
+                </div>
+                <div class="test-card">
+                    <div class="test-stars">★★★★★</div>
+                    <p style="color: var(--text-dim); font-style: italic;">[Testimonial content placeholder]</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GUARANTEE SECTION -->
+    <section class="guarantee">
+        <div class="container">
+            <div class="guarantee-box">
+                <h2>Feel, look and perform at your best. We guarantee it.</h2>
+                <p style="margin-bottom: 25px;">If you follow the exact plan we personally design for you and you don’t see results, you’ll get your money back or we will coach you for free until you do.</p>
+                <p style="color: var(--text-dim);">Leave the thinking to us. All we ask from you is your 100% commitment to make a change for the better.</p>
+                <div style="margin-top: 40px;">
+                    <a href="#apply" class="btn-primary">APPLY NOW</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section class="faq">
+        <div class="container">
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            
+            <details>
+                <summary>FAQ Question 1</summary>
+                <div class="faq-content">Placeholder answer for FAQ question 1.</div>
+            </details>
+            <details>
+                <summary>FAQ Question 2</summary>
+                <div class="faq-content">Placeholder answer for FAQ question 2.</div>
+            </details>
+            <details>
+                <summary>FAQ Question 3</summary>
+                <div class="faq-content">Placeholder answer for FAQ question 3.</div>
+            </details>
+            <details>
+                <summary>FAQ Question 4</summary>
+                <div class="faq-content">Placeholder answer for FAQ question 4.</div>
+            </details>
+            <details>
+                <summary>FAQ Question 5</summary>
+                <div class="faq-content">Placeholder answer for FAQ question 5.</div>
+            </details>
+            <details>
+                <summary>FAQ Question 6</summary>
+                <div class="faq-content">Placeholder answer for FAQ question 6.</div>
+            </details>
+            <details>
+                <summary>FAQ Question 7</summary>
+                <div class="faq-content">Placeholder answer for FAQ question 7.</div>
+            </details>
+            <details>
+                <summary>FAQ Question 8</summary>
+                <div class="faq-content">Placeholder answer for FAQ question 8.</div>
+            </details>
+            <details>
+                <summary>FAQ Question 9</summary>
+                <div class="faq-content">Placeholder answer for FAQ question 9.</div>
+            </details>
+            <details>
+                <summary>FAQ Question 10</summary>
+                <div class="faq-content">Placeholder answer for FAQ question 10.</div>
+            </details>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="apply">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-logo">FITLAB COACHING</div>
+                    <p style="color: var(--text-dim);">Team FitLab<br>The Lean 365 Podcast<br>FitLab Coaching</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Sitemap</h4>
+                    <ul>
+                        <li>Home</li>
+                        <li>Private Coaching</li>
+                        <li>Transformations</li>
+                        <li>About</li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li>chris@fitlabcoaching.co.uk</li>
+                        <li>Instagram: @chris_fitlab</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2026 FitLab Coaching. Chris Wright.
+            </div>
+        </div>
+    </footer>
+
+    <div class="sticky-cta">
+        <a href="#apply" class="nav-cta" style="padding: 15px 30px; box-shadow: 0 5px 15px rgba(0,0,0,0.5);">APPLY NOW</a>
+    </div>
+
+</body>
+</html>
